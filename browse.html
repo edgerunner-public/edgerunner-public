@@ -1,0 +1,702 @@
+<!--
+    Copyright (c) 2026 Kristian Juel Bengtson. All rights reserved.
+    This codebase is the private, proprietary work of Kristian Juel Bengtson and is not
+    licensed for use, distribution, modification, or disclosure by any third
+    party. Unauthorized copying, redistribution, publication, or any other use
+    of this source code, in whole or in part, is strictly prohibited.
+    For permission requests (if any), contact: juel.work@gmail.com
+    NOTE: Removal or alteration of this notice is prohibited.
+-->
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bogopdager — Edgerunner</title>
+  <meta name="description" content="Gennemse internationale bøger på tværs af markeder, og find de næste titler til oversættelse — rangeret efter vægtet vurdering og forventet salg.">
+
+  <!-- Google Fonts: Crimson Pro · DM Sans · DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <!-- Design system (shared across the site) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Bogopdager / browse page styles -->
+  <link rel="stylesheet" href="css/browse.css">
+</head>
+<body class="app-body">
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Hovednavigation">
+    <div class="container nav__inner">
+
+      <a href="/" class="nav__logo" aria-label="Edgerunner forside">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1" y="10" width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35" />
+          <rect x="6" y="6" width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65" />
+          <rect x="11" y="1.5" width="3.5" height="14" rx="0.5" fill="currentColor" />
+        </svg>
+        Edgerunner
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#funktioner">Funktioner</a></li>
+        <li><a href="#adgang">Priser</a></li>
+        <li><a href="#">Om os</a></li>
+      </ul>
+
+      <a href="#adgang" class="btn btn--primary btn--sm">Få adgang</a>
+    </div>
+  </nav>
+
+
+  <main class="container">
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         PAGE HEADER
+         ══════════════════════════════════════════════════════════════════════ -->
+    <header class="browse-header">
+      <h1 class="lp-hero__headline" id="hero-h1">
+            Bogopdager<br><em>led med lys og lygte</em>
+        </h1>
+    </header>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         FILTER PANEL
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="card filter-panel" aria-label="Filtrér bøger">
+
+      <!-- Sort -->
+      <div class="filter-group">
+        <span class="filter-group__label">Sortér</span>
+        <div class="pill-row" role="list">
+          <button class="pill pill--active" type="button">Vægtet vurdering</button>
+          <button class="pill" type="button">Vurdering</button>
+          <button class="pill" type="button">Anmeldelser</button>
+          <button class="pill" type="button">Antal vurderinger</button>
+          <button class="pill" type="button">Spiciness</button>
+          <button class="pill" type="button">Forventet salg</button>
+        </div>
+      </div>
+
+      <!-- Source -->
+      <div class="filter-group">
+        <span class="filter-group__label">Kilde</span>
+        <div class="pill-row" role="list">
+          <button class="pill pill--active" type="button">Alle</button>
+          <button class="pill" type="button">Goodreads</button>
+          <button class="pill" type="button">Romance.io</button>
+          <button class="pill" type="button">Crimereads</button>
+          <button class="pill" type="button">Reddit</button>
+          <button class="pill" type="button">Forlag</button>
+        </div>
+      </div>
+
+      <!-- Focus + Genres -->
+      <div class="filter-group">
+        <span class="filter-group__label">Fokus</span>
+        <div class="pill-row" role="list" style="margin-bottom: var(--sp-4);">
+          <button class="pill" type="button">Forventede</button>
+          <button class="pill pill--active" type="button">Nye</button>
+          <button class="pill" type="button">Top</button>
+        </div>
+        <span class="filter-group__label">Genrer</span>
+        <div class="fake-select" role="button" tabindex="0">
+          <span>Vælg genrer</span>
+          <span aria-hidden="true">⌄</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="genre-donut-wrap">
+          <div class="genre-donut" role="img" aria-label="Fordeling af genrer blandt matchende bøger"></div>
+          <div class="genre-donut-hole">
+            <span class="genre-donut-hole__value">1.234</span>
+            <span class="genre-donut-hole__label">Titler</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+      <div>
+          <p class="t-label c-muted" style="margin-bottom: var(--sp-3);">Genrefordeling</p>
+          <div class="genre-legend">
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-1);"></span><span class="genre-legend__name">Fiction</span></span>
+              <span class="genre-legend__pct">12,9%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-2);"></span><span class="genre-legend__name">Audiobook</span></span>
+              <span class="genre-legend__pct">9,4%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-3);"></span><span class="genre-legend__name">Romance</span></span>
+              <span class="genre-legend__pct">8,2%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-4);"></span><span class="genre-legend__name">Mystery</span></span>
+              <span class="genre-legend__pct">6,4%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-5);"></span><span class="genre-legend__name">Adult</span></span>
+              <span class="genre-legend__pct">5,5%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-6);"></span><span class="genre-legend__name">Fantasy</span></span>
+              <span class="genre-legend__pct">5,4%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-7);"></span><span class="genre-legend__name">Contemporary</span></span>
+              <span class="genre-legend__pct">5,0%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-8);"></span><span class="genre-legend__name">Thriller</span></span>
+              <span class="genre-legend__pct">4,6%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-9);"></span><span class="genre-legend__name">Mystery Thriller</span></span>
+              <span class="genre-legend__pct">4,2%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-10);"></span><span class="genre-legend__name">Historical Fiction</span></span>
+              <span class="genre-legend__pct">3,8%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-11);"></span><span class="genre-legend__name">Horror</span></span>
+              <span class="genre-legend__pct">3,4%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-12);"></span><span class="genre-legend__name">Romantasy</span></span>
+              <span class="genre-legend__pct">3,1%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-13);"></span><span class="genre-legend__name">Contemporary Romance</span></span>
+              <span class="genre-legend__pct">2,9%</span>
+            </div>
+            <div class="genre-legend__row">
+              <span class="genre-legend__left"><span class="genre-legend__dot" style="background:var(--gc-14);"></span><span class="genre-legend__name">Andre genrer</span></span>
+              <span class="genre-legend__pct">25,2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         RESULTS TABLE
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="book-table" aria-label="Bogresultater">
+
+      <div class="book-table__header" role="row">
+        <span class="book-table__header-cell">Forside</span>
+        <span class="book-table__header-cell">Titel / Forfatter / Udgivelse</span>
+        <span class="book-table__header-cell">Format / Sider</span>
+        <span class="book-table__header-cell">Genrer</span>
+        <span class="book-table__header-cell">Vurdering / Antal</span>
+        <span class="book-table__header-cell">Anmeldelser / Spiciness</span>
+        <span class="book-table__header-cell book-table__header-cell--num">Vægtet / Forventet salg</span>
+      </div>
+
+      <!-- Row 1 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-1);">Y</div>
+        <div class="book-meta">
+          <p class="book-meta__title">Yesteryear</p>
+          <p class="book-meta__author">Caro Claire Burke</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">400 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag">Historical Fiction</span>
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Thriller</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,2</span>
+          <span class="metric-pair__secondary">5.029 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">2.245</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">51,64</span>
+            <span class="metric-headline__sub">2.318 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 2 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-2);">R</div>
+        <div class="book-meta">
+          <p class="book-meta__title">Rites of the Starling</p>
+          <p class="book-meta__author">Devney Perry &nbsp;·&nbsp; Shield of Sparrows #2</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">500 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fantasy</span>
+          <span class="genre-tag">Romantasy</span>
+          <span class="genre-tag">Romance</span>
+          <span class="genre-tag">Fantasy Romance</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,67</span>
+          <span class="metric-pair__secondary">9.434 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">2.274</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--fern">61,66</span>
+            <span class="metric-headline__sub">2.804 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 3 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-3);">M</div>
+        <div class="book-meta">
+          <p class="book-meta__title">Mad Mabel</p>
+          <p class="book-meta__author">Sally Hepworth</p>
+          <p class="book-meta__date">1. oktober 2025</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">352 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Thriller</span>
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag">Mystery Thriller</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,39</span>
+          <span class="metric-pair__secondary">31.396 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4.903</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--fern">65,58</span>
+            <span class="metric-headline__sub">6.430 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 4 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-4);">E</div>
+        <div class="book-meta">
+          <p class="book-meta__title">The Ending Writes Itself</p>
+          <p class="book-meta__author">Evelyn Clarke</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">343 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Thriller</span>
+          <span class="genre-tag">Mystery Thriller</span>
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">3,8</span>
+          <span class="metric-pair__secondary">1.542 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">700</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">40,24</span>
+            <span class="metric-headline__sub">563 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 5 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-5);">B</div>
+        <div class="book-meta">
+          <p class="book-meta__title">The Book Witch</p>
+          <p class="book-meta__author">Meg Shaffer</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">320 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fantasy</span>
+          <span class="genre-tag">Romance</span>
+          <span class="genre-tag">Magical Realism</span>
+          <span class="genre-tag">Books About Books</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,24</span>
+          <span class="metric-pair__secondary">2.302 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">1.713</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">47,36</span>
+            <span class="metric-headline__sub">1.622 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 6 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-6);">A</div>
+        <div class="book-meta">
+          <p class="book-meta__title">American Fantasy</p>
+          <p class="book-meta__author">Emma Straub</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">304 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag">Romance</span>
+          <span class="genre-tag">Contemporary</span>
+          <span class="genre-tag">Audiobook</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">3,5</span>
+          <span class="metric-pair__secondary">874 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">307</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--alert">34,2</span>
+            <span class="metric-headline__sub">209 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 7 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-7);">L</div>
+        <div class="book-meta">
+          <p class="book-meta__title">Love by the Book</p>
+          <p class="book-meta__author">Jessica George</p>
+          <p class="book-meta__date">8. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">336 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag">Contemporary</span>
+          <span class="genre-tag">Literary Fiction</span>
+          <span class="genre-tag">Books About Books</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,09</span>
+          <span class="metric-pair__secondary">849 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">588</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--alert">39,79</span>
+            <span class="metric-headline__sub">467 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 8 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-8);">E</div>
+        <div class="book-meta">
+          <p class="book-meta__title">The Escape Game</p>
+          <p class="book-meta__author">Marissa Meyer</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">416 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Young Adult</span>
+          <span class="genre-tag">Thriller</span>
+          <span class="genre-tag">Mystery Thriller</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">3,99</span>
+          <span class="metric-pair__secondary">1.100 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">748</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">40,31</span>
+            <span class="metric-headline__sub">603 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 9 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-9);">U</div>
+        <div class="book-meta">
+          <p class="book-meta__title">Unbound</p>
+          <p class="book-meta__author">Peyton Corinne &nbsp;·&nbsp; The Undone #3</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Paperback</p>
+          <p class="book-format__pages">496 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Romance</span>
+          <span class="genre-tag">Sports Romance</span>
+          <span class="genre-tag">Second Chance</span>
+          <span class="genre-tag">Hockey</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,38</span>
+          <span class="metric-pair__secondary">3.738 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">2.117</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">51,98</span>
+            <span class="metric-headline__sub">2.200 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 10 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-10);">G</div>
+        <div class="book-meta">
+          <p class="book-meta__title">The Ghostwriter</p>
+          <p class="book-meta__author">Julie Clark</p>
+          <p class="book-meta__date">3. juni 2025</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Paperback</p>
+          <p class="book-format__pages">368 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Thriller</span>
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Mystery Thriller</span>
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,05</span>
+          <span class="metric-pair__secondary">79.557 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">11.341</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--fern">65,93</span>
+            <span class="metric-headline__sub">14.954 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 11 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-11);">P</div>
+        <div class="book-meta">
+          <p class="book-meta__title">The Price of Honey</p>
+          <p class="book-meta__author">Liane Moriarty</p>
+          <p class="book-meta__date">1. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Kindle Edition</p>
+          <p class="book-format__pages">34 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Short Stories</span>
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Thriller</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">3,5</span>
+          <span class="metric-pair__secondary">18.083 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">1.238</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">49,5</span>
+            <span class="metric-headline__sub">1.225 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 12 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-12); color: var(--clr-ink);">R</div>
+        <div class="book-meta">
+          <p class="book-meta__title">Release Me</p>
+          <p class="book-meta__author">Tahereh Mafi &nbsp;·&nbsp; Shatter Me: The New Republic #2</p>
+          <p class="book-meta__date">7. april 2026</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Hardcover</p>
+          <p class="book-format__pages">384 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fantasy</span>
+          <span class="genre-tag">Dystopia</span>
+          <span class="genre-tag">Romantasy</span>
+          <span class="genre-tag">Romance</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">4,41</span>
+          <span class="metric-pair__secondary">3.264 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">969</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--ochre">51,48</span>
+            <span class="metric-headline__sub">997 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 13 -->
+      <article class="book-row" role="row">
+        <div class="book-cover" style="background:var(--gc-13); color: var(--clr-ink);">A</div>
+        <div class="book-meta">
+          <p class="book-meta__title">The Amalfi Curse</p>
+          <p class="book-meta__author">Sarah Penner</p>
+          <p class="book-meta__date">29. april 2025</p>
+        </div>
+        <div class="book-format">
+          <p class="book-format__type">Paperback</p>
+          <p class="book-format__pages">336 sider</p>
+        </div>
+        <div class="book-genres">
+          <span class="genre-tag">Fantasy</span>
+          <span class="genre-tag">Historical Fiction</span>
+          <span class="genre-tag">Fiction</span>
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag genre-tag--more">+3</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">3,82</span>
+          <span class="metric-pair__secondary">50.179 vurderinger</span>
+        </div>
+        <div class="metric-pair">
+          <span class="metric-pair__primary">6.491</span>
+          <span class="metric-pair__secondary">Spiciness –</span>
+        </div>
+        <div>
+          <div class="metric-headline">
+            <span class="metric-headline__value metric-headline__value--fern">59,65</span>
+            <span class="metric-headline__sub">7.743 stk. / 90 dage</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════════ -->
+  <footer class="lp-footer">
+    <div class="container lp-footer__inner">
+
+      <a href="index.html" class="nav__logo" aria-label="Edgerunner forside">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1"  y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"  y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11" y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <nav class="lp-footer__links" aria-label="Bundnavigation">
+        <a href="index.html#funktioner" class="lp-footer__link">Funktioner</a>
+        <a href="index.html#metadata"   class="lp-footer__link">Metadata</a>
+        <a href="index.html#adgang"     class="lp-footer__link">Få adgang</a>
+      </nav>
+
+      <p class="t-label c-muted" style="font-size:0.625rem;">
+        &copy; 2026 Edgerunner
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>

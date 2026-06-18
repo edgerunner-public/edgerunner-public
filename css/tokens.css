@@ -1,18 +1,16 @@
-/*
-    Copyright (c) 2026 Kristian Juel Bengtson. All rights reserved.
-    This codebase is the private, proprietary work of Kristian Juel Bengtson and is not
-    licensed for use, distribution, modification, or disclosure by any third
-    party. Unauthorized copying, redistribution, publication, or any other use
-    of this source code, in whole or in part, is strictly prohibited.
-    For permission requests (if any), contact: juel.work@gmail.com
-    NOTE: Removal or alteration of this notice is prohibited. 
-*/
-
+/**
+ * EDGERUNNER — DESIGN TOKENS
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Every visual decision lives here. To retheme the site:
+ *   • Swap --clr-* values to change the palette
+ *   • Swap --font-* values to change typefaces (update the <link> in index.html)
+ *   • Adjust --fs-* values to rescale type
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
 
 :root {
 
   /* ══ COLOUR PALETTE ══════════════════════════════════════════════════════ */
-
   --clr-parchment : #F6F3ED;   /* Page background            */
   --clr-ivory     : #F2F2EE;   /* Card surface               */
   --clr-cream     : #ECE9DF;   /* Subdued / alternate surface */
@@ -28,12 +26,30 @@
 
   --clr-ochre     : #8B6B14;   /* Accent / editorial gold    */
   --clr-dust      : #857D72;   /* Muted text / captions      */
+  --clr-alert     : #9C4A3C;   /* Low-performance / warning accent */
+
+  /* Genre chart palette — derived tints of the core palette, used only
+     by the donut chart on the Bogopdager (browse) page. Edit freely. */
+  --gc-1  : #1C2D27;  /* Forest       */
+  --gc-2  : #3B6B5A;  /* Fern         */
+  --gc-3  : #8B7014;  /* Ochre        */
+  --gc-4  : #8A7572;  /* Dust         */
+  --gc-5  : #5C9484;  /* Fern, light  */
+  --gc-6  : #B89530;  /* Ochre, light */
+  --gc-7  : #3F5048;  /* Forest, light*/
+  --gc-8  : #6B5A57;  /* Dust, dark   */
+  --gc-9  : #2A4F42;  /* Fern, dark   */
+  --gc-10 : #6B5510;  /* Ochre, dark  */
+  --gc-11 : #4A4D3D;  /* Ink, olive   */
+  --gc-12 : #C9B68C;  /* Cream, tan   */
+  --gc-13 : #AFA09D;  /* Dust, light  */
+  --gc-14 : #DDD9CB;  /* Andre genrer — receding neutral */
 
   /* Semantic aliases — use these in components */
   --bg-page       : var(--clr-parchment);
   --bg-card       : var(--clr-ivory);
   --bg-card-alt   : var(--clr-cream);
-  --bg-inverse    : var(--clr-forest); 
+  --bg-inverse    : var(--clr-forest);
 
   --text          : var(--clr-ink);
   --text-muted    : var(--clr-dust);

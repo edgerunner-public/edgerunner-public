@@ -1,0 +1,502 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   BOGOPDAGER / BROWSE PAGE STYLES
+   Builds on top of: tokens.css → base.css → components.css
+   This is the live in-app screen, not the marketing site — same brand
+   system, but laid out for density and scanning rather than persuasion.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+
+/* ══ App shell ════════════════════════════════════════════════════════════════ */
+
+.app-body {
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+/* Primary app tab bar (Overblik / Bøger (nye) / …) */
+.app-tabs {
+  display    : flex;
+  align-items: center;
+  gap        : var(--sp-6);
+  border-bottom: var(--border);
+}
+
+.app-tab {
+  position      : relative;
+  padding       : var(--sp-4) 0;
+  font-size     : var(--fs-sm);
+  color         : var(--text-muted);
+  transition    : color var(--ease);
+}
+.app-tab:hover { color: var(--text); }
+
+.app-tab--active {
+  color       : var(--clr-fern);
+  font-weight : var(--fw-medium);
+}
+.app-tab--active::after {
+  content      : "";
+  position     : absolute;
+  left         : 0;
+  right        : 0;
+  bottom       : -1px;
+  height       : 2px;
+  background   : var(--clr-fern);
+}
+
+/* Secondary sub-tab row (Overblik) */
+.app-subtabs {
+  display      : flex;
+  align-items  : center;
+  gap          : var(--sp-5);
+  padding-block: var(--sp-4);
+  border-bottom: var(--border);
+  margin-bottom: var(--sp-10);
+}
+
+.app-subtab {
+  font-family    : var(--font-mono);
+  font-size      : var(--fs-label);
+  letter-spacing : var(--ls-wide);
+  text-transform : uppercase;
+  color          : var(--text-muted);
+  padding-bottom : var(--sp-2);
+}
+
+.app-subtab--active {
+  color        : var(--clr-ink);
+  border-bottom: 2px solid var(--clr-ochre);
+}
+
+
+/* ══ Page header ══════════════════════════════════════════════════════════════ */
+
+.browse-header {
+  padding-top    : var(--sp-10);
+  padding-bottom : var(--sp-8);
+}
+
+.browse-eyebrow {
+  margin-bottom: var(--sp-3);
+}
+
+
+.lp-hero__headline {
+  font-family    : var(--font-serif);
+  font-size      : clamp(2.75rem, 5.5vw, 4.125rem);
+  font-weight    : var(--fw-bold);
+  line-height    : 1.05;
+  letter-spacing : var(--ls-tight);
+  margin-bottom  : var(--sp-6);
+}
+.lp-hero__headline em {
+  font-style  : italic;
+  font-weight : var(--fw-normal);
+}
+
+
+/* ══ Filter panel ═════════════════════════════════════════════════════════════ */
+
+.filter-panel {
+  display              : grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 0.5fr;
+  gap                  : var(--sp-10);
+  padding              : var(--sp-8);
+  margin-bottom        : var(--sp-10);
+}
+
+.filter-group {
+  display       : flex;
+  flex-direction: column;
+  gap           : var(--sp-3);
+}
+
+.filter-group__label {
+  font-family    : var(--font-mono);
+  font-size      : var(--fs-label);
+  letter-spacing : var(--ls-wider);
+  text-transform : uppercase;
+  color          : var(--text-muted);
+}
+
+/* Match-count block */
+.match-count__value {
+  font-family    : var(--font-serif);
+  font-size      : 2.5rem;
+  font-weight    : var(--fw-bold);
+  line-height    : 1;
+  letter-spacing : var(--ls-tight);
+  margin-top     : var(--sp-1);
+}
+
+/* Pill-style filter buttons */
+.pill-row {
+  display : flex;
+  flex-wrap: wrap;
+  gap     : var(--sp-2);
+}
+
+.pill {
+  display        : inline-flex;
+  align-items    : center;
+  padding        : 5px var(--sp-3);
+  font-family    : var(--font-mono);
+  font-size      : 0.6875rem;
+  letter-spacing : 0.02em;
+  border         : var(--border-s);
+  border-radius  : 999px;
+  color          : var(--text-muted);
+  background     : var(--bg-page);
+  cursor         : pointer;
+  transition     : all var(--ease);
+  white-space    : nowrap;
+}
+.pill:hover {
+  border-color: var(--clr-fern);
+  color       : var(--text);
+}
+
+.pill--active {
+  background  : var(--clr-forest);
+  border-color: var(--clr-forest);
+  color       : var(--clr-parchment);
+}
+.pill--active:hover {
+  border-color: var(--clr-forest);
+  color       : var(--clr-parchment);
+}
+
+/* Genre select (display-only) */
+.fake-select {
+  display         : flex;
+  justify-content : space-between;
+  align-items     : center;
+  padding         : var(--sp-3) var(--sp-4);
+  border          : var(--border-s);
+  border-radius   : var(--radius-sm);
+  background      : var(--bg-page);
+  font-size       : var(--fs-sm);
+  color           : var(--text-muted);
+  cursor          : pointer;
+}
+.fake-select:hover { border-color: var(--clr-fern); }
+
+
+/* ══ Genre donut chart ════════════════════════════════════════════════════════ */
+
+.genre-panel {
+  grid-column    : span 4;
+  display        : grid;
+  grid-template-columns: auto 1fr;
+  gap            : var(--sp-8);
+  align-items    : center;
+  padding-top    : var(--sp-6);
+  border-top     : var(--border);
+}
+
+.genre-donut-wrap {
+  position    : relative;
+  width       : 168px;
+  height      : 168px;
+  flex-shrink : 0;
+}
+
+.genre-donut {
+  width        : 168px;
+  height       : 168px;
+  border-radius: 50%;
+  background   : conic-gradient(
+    var(--gc-1)  0%     12.9%,
+    var(--gc-2)  12.9%  22.3%,
+    var(--gc-3)  22.3%  30.5%,
+    var(--gc-4)  30.5%  36.9%,
+    var(--gc-5)  36.9%  42.4%,
+    var(--gc-6)  42.4%  47.8%,
+    var(--gc-7)  47.8%  52.8%,
+    var(--gc-8)  52.8%  57.4%,
+    var(--gc-9)  57.4%  61.6%,
+    var(--gc-10) 61.6%  65.4%,
+    var(--gc-11) 65.4%  68.8%,
+    var(--gc-12) 68.8%  71.9%,
+    var(--gc-13) 71.9%  74.8%,
+    var(--gc-14) 74.8%  100%
+  );
+}
+
+.genre-donut-hole {
+  position      : absolute;
+  inset         : 30px;
+  background    : var(--bg-card);
+  border-radius : 50%;
+  display       : flex;
+  flex-direction: column;
+  align-items   : center;
+  justify-content: center;
+}
+
+.genre-donut-hole__value {
+  font-family : var(--font-serif);
+  font-size   : 1.375rem;
+  font-weight : var(--fw-bold);
+  line-height : 1;
+}
+
+.genre-donut-hole__label {
+  font-family    : var(--font-mono);
+  font-size      : 0.55rem;
+  letter-spacing : var(--ls-wide);
+  text-transform : uppercase;
+  color          : var(--text-muted);
+  margin-top     : 4px;
+  text-align     : center;
+}
+
+/* Legend list */
+.genre-legend {
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--sp-2);
+  max-height     : 168px;
+  overflow-y     : auto;
+  padding-right  : var(--sp-2);
+}
+
+.genre-legend__row {
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between;
+  gap             : var(--sp-3);
+  font-size       : var(--fs-sm);
+}
+
+.genre-legend__left {
+  display     : flex;
+  align-items : center;
+  gap         : var(--sp-2);
+  min-width   : 0;
+}
+
+.genre-legend__dot {
+  width        : 8px;
+  height       : 8px;
+  border-radius: 2px;
+  flex-shrink  : 0;
+}
+
+.genre-legend__name {
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+}
+
+.genre-legend__pct {
+  font-family : var(--font-mono);
+  font-size   : var(--fs-label);
+  color       : var(--text-muted);
+  flex-shrink : 0;
+}
+
+
+/* ══ Book results table ═══════════════════════════════════════════════════════ */
+
+.book-table {
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--sp-3);
+  margin-bottom  : var(--sp-16);
+}
+
+.book-table__header {
+  display               : grid;
+  grid-template-columns : 4.5rem 1.6fr 1fr 1.6fr 1fr 1fr 1fr;
+  gap                   : var(--sp-4);
+  padding               : 0 var(--sp-5) var(--sp-3);
+  border-bottom         : var(--border);
+}
+
+.book-table__header-cell {
+  font-family    : var(--font-mono);
+  font-size      : var(--fs-label);
+  letter-spacing : var(--ls-wide);
+  text-transform : uppercase;
+  color          : var(--text-muted);
+  line-height    : var(--lh-snug);
+}
+.book-table__header-cell--num { text-align: right; }
+
+.book-row {
+  display               : grid;
+  grid-template-columns : 4.5rem 1.6fr 1fr 1.6fr 1fr 1fr 1fr;
+  gap                   : var(--sp-4);
+  align-items           : center;
+  padding               : var(--sp-5);
+  background            : var(--bg-card);
+  border                : var(--border);
+  border-radius         : var(--radius);
+  transition            : border-color var(--ease);
+}
+.book-row:hover { border-color: var(--border-clr-s); }
+
+/* Cover placeholder */
+.book-cover {
+  width         : 3.25rem;
+  height        : 4.75rem;
+  border-radius : 2px;
+  display       : flex;
+  align-items   : center;
+  justify-content: center;
+  font-family   : var(--font-serif);
+  font-size     : 1.375rem;
+  font-weight   : var(--fw-semi);
+  color         : rgba(248, 243, 226, 0.92);
+  flex-shrink   : 0;
+  line-height   : 1;
+}
+
+/* Title / author / release */
+.book-meta__title {
+  font-family : var(--font-serif);
+  font-size   : 1rem;
+  font-weight : var(--fw-semi);
+  line-height : var(--lh-snug);
+  margin-bottom: 3px;
+}
+
+.book-meta__author {
+  font-size   : var(--fs-sm);
+  color       : var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.book-meta__date {
+  font-family    : var(--font-mono);
+  font-size      : 0.6875rem;
+  color          : var(--clr-dust);
+}
+
+/* Format / pages */
+.book-format__type {
+  font-size  : var(--fs-sm);
+  color      : var(--text);
+  margin-bottom: 3px;
+}
+.book-format__pages {
+  font-family : var(--font-mono);
+  font-size   : 0.6875rem;
+  color       : var(--text-muted);
+}
+
+/* Genre tags */
+.book-genres {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : 4px;
+}
+
+.genre-tag {
+  font-family    : var(--font-mono);
+  font-size      : 0.6rem;
+  letter-spacing : 0.02em;
+  padding        : 2px 7px;
+  border         : 1px solid var(--border-clr-s);
+  border-radius  : 999px;
+  color          : var(--text-muted);
+  white-space    : nowrap;
+}
+
+.genre-tag--more {
+  color: var(--clr-fern);
+  border-color: var(--clr-fern);
+}
+
+/* Metric pair (used for rating/ratings, reviews/spiciness) */
+.metric-pair {
+  display       : flex;
+  flex-direction: column;
+  gap           : 2px;
+}
+
+.metric-pair__primary {
+  font-family : var(--font-mono);
+  font-size   : 0.9375rem;
+  font-weight : var(--fw-medium);
+  color       : var(--text);
+}
+
+.metric-pair__secondary {
+  font-family : var(--font-mono);
+  font-size   : 0.6875rem;
+  color       : var(--text-muted);
+}
+
+/* Headline metrics (weighted rating / predicted sales) — emphasised */
+.metric-headline {
+  display       : flex;
+  flex-direction: column;
+  gap           : 2px;
+}
+
+.metric-headline__value {
+  font-family : var(--font-serif);
+  font-size   : 1.125rem;
+  font-weight : var(--fw-bold);
+}
+
+.metric-headline__value--fern  { color: var(--clr-fern);  }
+.metric-headline__value--ochre { color: var(--clr-ochre); }
+.metric-headline__value--alert { color: var(--clr-alert); }
+
+.metric-headline__sub {
+  font-family : var(--font-mono);
+  font-size   : 0.6875rem;
+  color       : var(--text-muted);
+}
+
+
+/* ══ Responsive ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1080px) {
+  .filter-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+  }
+  .genre-panel {
+    grid-column: span 2;
+    grid-template-columns: auto 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-tabs { gap: var(--sp-4); overflow-x: auto; }
+
+  .book-table__header { display: none; }
+
+  .book-row {
+    grid-template-columns: 4rem 1fr;
+    grid-template-areas:
+      "cover meta"
+      "cover format"
+      "tags  tags"
+      "m1    m2"
+      "m3    m4";
+    row-gap: var(--sp-2);
+  }
+  .book-row .book-cover    { grid-area: cover; }
+  .book-row .book-meta     { grid-area: meta; }
+  .book-row .book-format   { grid-area: format; }
+  .book-row .book-genres   { grid-area: tags; }
+}
+
+@media (max-width: 640px) {
+  .filter-panel {
+    grid-template-columns: 1fr;
+    padding: var(--sp-6);
+  }
+  .genre-panel {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .genre-legend { max-height: none; width: 100%; }
+}
