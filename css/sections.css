@@ -1,0 +1,225 @@
+/*
+    Copyright (c) 2026 Kristian Juel Bengtson. All rights reserved.
+    This codebase is the private, proprietary work of Kristian Juel Bengtson and is not
+    licensed for use, distribution, modification, or disclosure by any third
+    party. Unauthorized copying, redistribution, publication, or any other use
+    of this source code, in whole or in part, is strictly prohibited.
+    For permission requests (if any), contact: juel.work@gmail.com
+    NOTE: Removal or alteration of this notice is prohibited. 
+*/
+
+/* ══ Common section spacing ══════════════════════════════════════════════════ */
+
+.section {
+  padding-block: var(--sp-20);
+}
+
+.section--tight {
+  padding-block: var(--sp-12);
+}
+
+
+/* ══ Hero ════════════════════════════════════════════════════════════════════ */
+
+.hero {
+  padding-block: var(--sp-20);
+}
+
+.hero__inner {
+  display               : grid;
+  grid-template-columns : 1fr 360px;
+  gap                   : var(--sp-16);
+  align-items           : center;
+}
+
+.hero__eyebrow {
+  margin-bottom : var(--sp-6);
+}
+
+.hero__headline {
+  margin-bottom : var(--sp-8);
+}
+
+.hero__desc {
+  max-width : 38ch;
+  color     : var(--text-muted);
+  font-size : var(--fs-sm);
+}
+
+.hero__stats {
+  padding       : var(--sp-6) var(--sp-6) var(--sp-6);
+  background    : var(--bg-card);
+  border        : var(--border);
+  border-radius : var(--radius);
+  display       : flex;
+  flex-direction: column;
+  gap           : var(--sp-5);
+}
+
+
+/* ══ Brand Overview Card ══════════════════════════════════════════════════════ */
+
+.brand-card {
+  display               : grid;
+  grid-template-columns : 1fr 290px;
+}
+
+.brand-card__main {
+  padding        : var(--sp-8);
+  border-right   : var(--border);
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--sp-6);
+}
+
+.brand-card__heading {
+  font-family : var(--font-serif);
+  font-size   : 1.5625rem;
+  font-weight : var(--fw-semi);
+  line-height : var(--lh-snug);
+}
+.brand-card__heading em {
+  font-style  : italic;
+  font-weight : var(--fw-normal);
+}
+
+.brand-card__desc {
+  font-size   : var(--fs-sm);
+  color       : var(--text-muted);
+  line-height : var(--lh-relaxed);
+  max-width   : 50ch;
+}
+
+.brand-tags {
+  display     : flex;
+  flex-wrap   : wrap;
+  gap         : var(--sp-2);
+  margin-top  : auto;
+  padding-top : var(--sp-4);
+}
+
+.brand-card__positioning {
+  padding        : var(--sp-8);
+  background     : var(--bg-card-alt);
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--sp-5);
+}
+
+.positioning-label-pill {
+  display        : inline-block;
+  padding        : 2px var(--sp-2);
+  font-family    : var(--font-mono);
+  font-size      : 0.625rem;
+  letter-spacing : var(--ls-wider);
+  text-transform : uppercase;
+  color          : var(--clr-fern);
+  border         : 1px solid currentColor;
+  border-radius  : var(--radius-sm);
+}
+
+.positioning-item { display: flex; flex-direction: column; gap: 4px; }
+
+.positioning-item__label {
+  font-family    : var(--font-mono);
+  font-size      : var(--fs-label);
+  letter-spacing : var(--ls-wide);
+  text-transform : uppercase;
+  color          : var(--clr-fern);
+}
+
+.positioning-item__value {
+  font-size   : var(--fs-sm);
+  line-height : var(--lh-snug);
+  color       : var(--text);
+}
+
+
+/* ══ Colour Palette ═══════════════════════════════════════════════════════════ */
+
+/* (Swatch component already defined in components.css) */
+
+
+/* ══ Typography Showcase ══════════════════════════════════════════════════════ */
+
+/* (type-specimen component already defined in components.css) */
+
+
+/* ══ Dashboard Preview ════════════════════════════════════════════════════════ */
+
+/* (dashboard-mockup component already defined in components.css) */
+
+
+/* ══ Design Principles ════════════════════════════════════════════════════════ */
+
+.principles-grid {
+  display               : grid;
+  grid-template-columns : repeat(3, 1fr);
+  gap                   : var(--sp-1);
+}
+
+
+/* ══ Footer ══════════════════════════════════════════════════════════════════ */
+
+.footer {
+  border-top : var(--border);
+  padding    : var(--sp-8) 0;
+  margin-top : var(--sp-8);
+}
+
+.footer__inner {
+  display         : flex;
+  justify-content : space-between;
+  align-items     : center;
+  gap             : var(--sp-4);
+}
+
+
+/* ══ Responsive ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-12);
+  }
+
+  .hero__headline {
+    font-size: clamp(2.75rem, 8vw, 4.5rem);
+  }
+
+  .brand-card {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-card__main {
+    border-right  : none;
+    border-bottom : var(--border);
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
+  }
+}
+
+@media (max-width: 640px) {
+  .section { padding-block: var(--sp-12); }
+
+  .swatch-row--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .type-specimen {
+    grid-template-columns : 1fr;
+    gap                   : var(--sp-3);
+    padding               : var(--sp-5) var(--sp-4);
+  }
+
+  .type-specimen__spec { text-align: left; }
+
+  .specimen-display  { font-size: clamp(2rem, 10vw, 4.5rem); }
+
+  .dash-tabs { display: none; }
+
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}

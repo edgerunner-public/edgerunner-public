@@ -1,0 +1,584 @@
+/*
+    Copyright (c) 2026 Kristian Juel Bengtson. All rights reserved.
+    This codebase is the private, proprietary work of Kristian Juel Bengtson and is not
+    licensed for use, distribution, modification, or disclosure by any third
+    party. Unauthorized copying, redistribution, publication, or any other use
+    of this source code, in whole or in part, is strictly prohibited.
+    For permission requests (if any), contact: juel.work@gmail.com
+    NOTE: Removal or alteration of this notice is prohibited. 
+*/
+
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edgerunner. Intelligent forlagsplatform</title>
+  <meta name="description" content="Edgerunner hjælper forlag med at optimere metadata, finde nye titler til oversættelse og forudsige salg med machine learning.">
+
+  <!-- Google Fonts: Crimson Pro · DM Sans · DM Mono
+       To change fonts: swap family names here AND in css/tokens.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <!-- Design system (shared with index.html) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Landing-page layout styles -->
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Hovednavigation">
+    <div class="container nav__inner">
+
+      <a href="/" class="nav__logo" aria-label="Edgerunner forside">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1"   y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"   y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11"  y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#funktioner">Funktioner</a></li>
+        <li><a href="#adgang">Priser</a></li>
+        <li><a href="#">Om os</a></li>
+      </ul>
+
+      <a href="#adgang" class="btn btn--primary btn--sm">Få adgang</a>
+    </div>
+  </nav>
+
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 01  HERO
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="lp-hero" aria-labelledby="hero-h1">
+      <div class="container lp-hero__inner">
+
+        <!-- Left: Copy -->
+        <div>
+          <p class="t-label c-muted lp-hero__eyebrow">Intelligent forlagsplatform</p>
+
+          <h1 class="lp-hero__headline" id="hero-h1">
+            Skarpere beslutninger<br><em>fra metadata til marked.</em>
+          </h1>
+
+          <p class="lp-hero__sub">
+            Edgerunner samler tre værktøjer i én platform: en metadata tjekker der sikrer,
+            du aldrig taber salg på fejl, et bog Opdagelsesværktøj der finder de næste titler til oversættelse,
+            og maskinlærings-modeller der forudsiger første tryk, løbende salg og fremtidig plads i markedet.
+          </p>
+
+          <div class="lp-hero__ctas">
+            <a href="#adgang" class="btn btn--primary">Få adgang</a>
+            <a href="#funktioner" class="btn btn--ghost">Se funktionerne ↓</a>
+          </div>
+        </div>
+
+        <!-- Right: Metadata health card mini product preview -->
+        <aside aria-label="Eksempel på metadata-tjek">
+          <div class="signal-card">
+
+            <div class="signal-card__header">
+              <span class="signal-card__label">Metadata-screening</span>
+              <span class="signal signal--rising">2 fejl fundet</span>
+            </div>
+
+            <div class="signal-card__body">
+              <p class="signal-card__title">Bjergenes Tavshed</p>
+              <p class="signal-card__genre">Skønlitteratur · Oversat fra norsk</p>
+
+              <div class="signal-card__metrics">
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Titel &amp; undertitel</span>
+                  <span class="signal-card__metric-val signal-card__metric-val--fern">Godkendt</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Kategori / BISAC</span>
+                  <span class="signal-card__metric-val signal-card__metric-val--ochre">Bør rettes</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Søgeord</span>
+                  <span class="signal-card__metric-val signal-card__metric-val--ochre">3 mangler</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Estimeret tabt salg</span>
+                  <span class="signal-card__metric-val">~140 stk./md.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="signal-card__sources">
+              <span class="badge">ONIX</span>
+              <span class="badge">BISAC</span>
+              <span class="badge">Boghandlerfeeds</span>
+              <span class="badge">Søgeordsdata</span>
+            </div>
+
+            <div class="signal-card__footer">
+              <span class="signal-card__footer-text">Opdateret for 2 timer siden</span>
+              <a href="#" class="signal-card__footer-link">Se fuld rapport →</a>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         CREDENTIAL STRIP
+         ══════════════════════════════════════════════════════════════════════ -->
+    <div class="lp-strip" aria-label="Platformens nøgletal">
+      <div class="container lp-strip__inner">
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">87,7%</span>
+          <span class="lp-kpi__label">Prognose-Præcision</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">1400+</span>
+          <span class="lp-kpi__label">Titler i databasen</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">30+</span>
+          <span class="lp-kpi__label">Datapunkter dagligt</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">10+</span>
+          <span class="lp-kpi__label">Datakilder</span>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 01  TRE VÆRKTØJER (overblik)
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="lp-section" id="funktioner" aria-labelledby="funk-heading">
+      <div class="container">
+
+        <header class="lp-section-tag">
+          <span class="lp-section-tag__num">§&thinsp;01</span>
+          <span class="lp-section-tag__name">Tre værktøjer, én platform</span>
+        </header>
+
+        <div class="lp-steps">
+
+          <div class="lp-step">
+            <p class="lp-step__num">01</p>
+            <h3 class="lp-step__title" id="funk-heading">Metadata Overvågning</h3>
+            <p class="lp-step__desc">
+              Gennemgår automatisk titel, kategori, søgeord, beskrivelse og meget mere for hver bog,
+              og flager fejl og mangler, før de koster dig synlighed og salg i boghandlernes systemer.
+            </p>
+          </div>
+
+          <div class="lp-step">
+            <p class="lp-step__num">02</p>
+            <h3 class="lp-step__title">Bog Opdager</h3>
+            <p class="lp-step__desc">
+              Samler data fra udenlandske markeder og bestsellerlister, så du kan opdage
+              de næste titler, før dine konkurrenter gør.
+            </p>
+          </div>
+
+          <div class="lp-step">
+            <p class="lp-step__num">03</p>
+            <h3 class="lp-step__title">Salgs Prognoser</h3>
+            <p class="lp-step__desc">
+              Advanceret maskinlærings modeller estimerer forventet salg og kategori for en titel,
+              så indkøb, oplag og markedsføring kan planlægges med større sikkerhed.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 02  FUNKTIONER I DYBDEN
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="lp-section" id="metadata" aria-labelledby="dyb-heading">
+      <div class="container">
+
+        <header class="lp-section-tag">
+          <span class="lp-section-tag__num">§&thinsp;02</span>
+          <span class="lp-section-tag__name" id="dyb-heading">Funktionerne i detaljer</span>
+        </header>
+
+        <div class="lp-features">
+
+          <!-- Feature 1: Metadata-screener/optimizer -->
+          <div class="lp-feature">
+            <div class="lp-feature__text">
+              <p class="t-label c-muted lp-feature__eyebrow">Metadata Tjek &amp; Optimering</p>
+              <h3 class="lp-feature__title">Tab aldrig salg<br><em>på forkert metadata.</em></h3>
+              <p class="lp-feature__desc">
+                Forkert kategori, manglende søgeord eller en svag beskrivelse kan koste hundredvis
+                af salg om måneden uden at nogen opdager det. Edgerunner screener hele kataloget
+                løbende og peger præcist på, hvad der skal rettes, og hvorfor.
+              </p>
+              <ul class="lp-feature__list" role="list">
+                <li class="lp-feature__list-item">Automatisk tjek af titel, undertitel og kategori/BISAC-koder</li>
+                <li class="lp-feature__list-item">Forslag til manglende eller svage søgeord</li>
+                <li class="lp-feature__list-item">Estimat af tabt salg, så prioritering er nem</li>
+                <li class="lp-feature__list-item">Løbende overvågning af hele backlisten, ikke kun nyheder</li>
+              </ul>
+            </div>
+
+            <div class="lp-feature__visual" aria-hidden="true">
+              <div class="feature-panel">
+                <p class="feature-panel__header">Metadata Rapport</p>
+                <div class="velocity-list">
+
+                  <div class="velocity-item">
+                    <div class="velocity-item__meta">
+                      <span class="velocity-item__title">Bjergenes Tavshed</span>
+                      <span class="velocity-item__pct velocity-item__pct--ochre">2 fejl</span>
+                    </div>
+                    <div class="velocity-bar">
+                      <div class="velocity-bar__fill velocity-bar__fill--ochre" style="width:70%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="velocity-item">
+                    <div class="velocity-item__meta">
+                      <span class="velocity-item__title">Det Stille Hus</span>
+                      <span class="velocity-item__pct velocity-item__pct--ochre">1 fejl</span>
+                    </div>
+                    <div class="velocity-bar">
+                      <div class="velocity-bar__fill velocity-bar__fill--ochre" style="width:35%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="velocity-item">
+                    <div class="velocity-item__meta">
+                      <span class="velocity-item__title">Vejen Til Nord</span>
+                      <span class="velocity-item__pct">Godkendt</span>
+                    </div>
+                    <div class="velocity-bar">
+                      <div class="velocity-bar__fill" style="width:100%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="velocity-item">
+                    <div class="velocity-item__meta">
+                      <span class="velocity-item__title">Aske og Asfalt</span>
+                      <span class="velocity-item__pct velocity-item__pct--ochre">3 fejl</span>
+                    </div>
+                    <div class="velocity-bar">
+                      <div class="velocity-bar__fill velocity-bar__fill--ochre" style="width:18%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="velocity-item">
+                    <div class="velocity-item__meta">
+                      <span class="velocity-item__title">Sommeren Der Blev Væk</span>
+                      <span class="velocity-item__pct">Godkendt</span>
+                    </div>
+                    <div class="velocity-bar">
+                      <div class="velocity-bar__fill" style="width:100%;"></div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Feature 2: Aggregeret bogscreener -->
+          <div class="lp-feature lp-feature--reversed">
+            <div class="lp-feature__text">
+              <p class="t-label c-muted lp-feature__eyebrow">Aggregeret bogscreener</p>
+              <h3 class="lp-feature__title">Find de næste titler,<br><em>før alle andre gør.</em></h3>
+              <p class="lp-feature__desc">
+                Edgerunner samler bestsellerlister, bogforum og anmeldelser fra udenlandske markeder
+                ét sted, så I hurtigt kan vurdere, hvilke titler der er værd at byde på til oversættelse
+                og udgivelse med data i stedet for gætværk.
+              </p>
+              <ul class="lp-feature__list" role="list">
+                <li class="lp-feature__list-item">Samlet overblik over titler fra udvalgte kildemarkeder</li>
+                <li class="lp-feature__list-item">Filtrering på genre, kilde og popularitets momentum</li>
+                <li class="lp-feature__list-item">Sammenligning med tidligere udgivne titler i samme kategori</li>
+              </ul>
+            </div>
+
+            <div class="lp-feature__visual" aria-hidden="true">
+              <div class="feature-panel__header" style="padding: var(--sp-4) var(--sp-5); border-bottom: var(--border);">
+                Bog Opdagelse i Udvalgte markeder
+              </div>
+              <div class="signal-breakdown">
+                <div class="signal-row">
+                  <span class="signal-row__source">Tyskland</span>
+                  <div class="signal-row__strength">
+                    <div class="signal-dots">
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                    </div>
+                    <span class="signal-row__label">28 nye</span>
+                  </div>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-row__source">Sverige</span>
+                  <div class="signal-row__strength">
+                    <div class="signal-dots">
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot"></div>
+                    </div>
+                    <span class="signal-row__label">19 nye</span>
+                  </div>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-row__source">Storbritannien</span>
+                  <div class="signal-row__strength">
+                    <div class="signal-dots">
+                      <div class="signal-dot signal-dot--on ochre"></div>
+                      <div class="signal-dot signal-dot--on ochre"></div>
+                      <div class="signal-dot signal-dot--on ochre"></div>
+                      <div class="signal-dot signal-dot--on ochre"></div>
+                      <div class="signal-dot signal-dot--on ochre"></div>
+                    </div>
+                    <span class="signal-row__label c-ochre">41 nye</span>
+                  </div>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-row__source">Norge</span>
+                  <div class="signal-row__strength">
+                    <div class="signal-dots">
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot"></div>
+                      <div class="signal-dot"></div>
+                    </div>
+                    <span class="signal-row__label">12 nye</span>
+                  </div>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-row__source">Frankrig</span>
+                  <div class="signal-row__strength">
+                    <div class="signal-dots">
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot"></div>
+                      <div class="signal-dot"></div>
+                      <div class="signal-dot"></div>
+                    </div>
+                    <span class="signal-row__label">8 nye</span>
+                  </div>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-row__source">USA</span>
+                  <div class="signal-row__strength">
+                    <div class="signal-dots">
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot signal-dot--on"></div>
+                      <div class="signal-dot"></div>
+                    </div>
+                    <span class="signal-row__label">23 nye</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Feature 3: Salgsforecasting -->
+          <div class="lp-feature">
+            <div class="lp-feature__text">
+              <p class="t-label c-muted lp-feature__eyebrow">Maskinlærings-baseret salgs prognosticering</p>
+              <h3 class="lp-feature__title">Estimér salg og kategori<br><em>før du beslutter dig.</em></h3>
+              <p class="lp-feature__desc">
+                Modellerne er trænet på historiske salgsdata fra jeres eget katalog og markedet
+                som helhed. Få salgs prognoser på udgivet titler eller indtast en ny titels nøgletal, og få et estimat for forventet salg
+                og den mest sandsynlige kategoriplacering. 
+              </p>
+              <ul class="lp-feature__list" role="list">
+                <li class="lp-feature__list-item">Salgsestimat pr. titel baseret på genre, forfatter og markedsdata</li>
+                <li class="lp-feature__list-item">Salgsestimat på nye titler</li>
+                <li class="lp-feature__list-item">Konfidensinterval, så I kender usikkerheden i estimatet</li>
+                <li class="lp-feature__list-item">Model der løbende genoptrænes på nye salgstal</li>
+              </ul>
+            </div>
+
+            <div class="lp-feature__visual" aria-hidden="true">
+              <div class="feature-panel">
+                <p class="feature-panel__header">Salg prognose på Ny titel</p>
+                <div class="signal-card__metrics" style="border-top:none;">
+                  <div class="signal-card__metric">
+                    <span class="signal-card__metric-key">Estimeret salg, 90 dage</span>
+                    <span class="signal-card__metric-val signal-card__metric-val--fern">2.100 - 2.900 stk.</span>
+                  </div>
+                  <div class="signal-card__metric">
+                    <span class="signal-card__metric-key">Estimeret salg, 1 år</span>
+                    <span class="signal-card__metric-val signal-card__metric-val--fern">3.400 - 4.100 stk.</span>
+                  </div>
+                  <div class="signal-card__metric">
+                    <span class="signal-card__metric-key">Estimeret kategori</span>
+                    <span class="signal-card__metric-val">Kortvarig Popularitet</span>
+                  </div>
+                  <div class="signal-card__metric">
+                    <span class="signal-card__metric-key">Konfidens</span>
+                    <span class="signal-card__metric-val signal-card__metric-val--fern">82%</span>
+                  </div>
+                  <div class="signal-card__metric">
+                    <span class="signal-card__metric-key">Sammenlignelige titler</span>
+                    <span class="signal-card__metric-val">6 fundet</span>
+                  </div>
+                  <div class="signal-card__metric">
+                    <span class="signal-card__metric-key">Anbefalet førsteoplag</span>
+                    <span class="signal-card__metric-val signal-card__metric-val--ochre">3.500 stk.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TESTIMONIALS
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="lp-section lp-section--sm" aria-labelledby="quotes-heading">
+      <div class="container">
+
+        <header class="lp-section-tag">
+          <span class="lp-section-tag__num">§&thinsp;03</span>
+          <span class="lp-section-tag__name" id="quotes-heading">Stemmer fra branchen</span>
+        </header>
+
+        <div class="lp-testimonials">
+
+          <blockquote class="testimonial">
+            <p class="testimonial__mark" aria-hidden="true">"</p>
+            <p class="testimonial__quote">
+              Metadata overvågeren fandt fejl i over 15% af titler i vores backlist, vi ikke vidste var der.
+              Det var lavthængende frugt.
+            </p>
+            <footer class="testimonial__attribution">
+              <span class="testimonial__name">Kristian Juel</span>
+              <span class="testimonial__role">Udvikler, Edgerunner</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial">
+            <p class="testimonial__mark" aria-hidden="true">"</p>
+            <p class="testimonial__quote">
+              Salgsprognose-modellerne er et solidt værktøj til indkøbs estimering.
+              Den erstatter ikke fornemmelsen for stoffet, men den giver et godt
+              udgangspunkt at diskutere ud fra.
+            </p>
+            <footer class="testimonial__attribution">
+              <span class="testimonial__name">Kristian Juel, igen</span>
+              <span class="testimonial__role">ML Specialist, Edgerunner</span>
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         CTA  FOREST / DARK SECTION
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="lp-cta" id="adgang" aria-labelledby="cta-heading">
+      <div class="container lp-cta__inner">
+
+        <p class="t-label" style="color:rgba(242,240,226,0.4); margin-bottom: var(--sp-2);">
+          Intelligent forlagsplatform
+        </p>
+
+        <h2 class="lp-cta__headline" id="cta-heading">
+           Skarpere beslutninger<br><em>fra metadata til marked. </em>
+        </h2>
+
+        <p class="lp-cta__sub">
+          Edgerunner er tilgængelig for forlag og rettighedsansvarlige efter aftale.
+        </p>
+
+        <div class="lp-cta__actions">
+          <a href="mailto:juel.work@gmail.com" class="btn btn--fill-light">
+            Få adgang
+          </a>
+          <a href="#funktioner" class="btn btn--outline-light">
+            Se funktionerne
+          </a>
+        </div>
+
+        <p class="lp-cta__note">Abonnement krævet &nbsp;·&nbsp; Kun efter aftale &nbsp;·&nbsp; 14 dages prøveperiode</p>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════════ -->
+  <footer class="lp-footer">
+    <div class="container lp-footer__inner">
+
+      <a href="/" class="nav__logo" aria-label="Edgerunner forside">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1"   y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"   y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11"  y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <nav class="lp-footer__links" aria-label="Bundnavigation">
+        <a href="#" class="lp-footer__link">Opdagelsesværktøj</a>
+        <a href="#metadata"   class="lp-footer__link">Metadata</a>
+        <a href="#"  class="lp-footer__link">Salgs Prognoser</a>
+        <a href="#adgang"     class="lp-footer__link">Få adgang</a>
+      </nav>
+
+      <p class="t-label c-muted" style="font-size:0.625rem;">
+        &copy; 2026 Edgerunner
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>

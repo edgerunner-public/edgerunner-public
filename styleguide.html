@@ -1,0 +1,513 @@
+/*
+    Copyright (c) 2026 Kristian Juel Bengtson. All rights reserved.
+    This codebase is the private, proprietary work of Kristian Juel Bengtson and is not
+    licensed for use, distribution, modification, or disclosure by any third
+    party. Unauthorized copying, redistribution, publication, or any other use
+    of this source code, in whole or in part, is strictly prohibited.
+    For permission requests (if any), contact: juel.work@gmail.com
+    NOTE: Removal or alteration of this notice is prohibited. 
+*/
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edgerunner — Stay ahead of the page.</title>
+  <meta name="description" content="Edgerunner gives publishers the predictive intelligence to commission the right books, at the right moment, with confidence.">
+
+  <!-- Google Fonts: Crimson Pro · DM Sans · DM Mono
+       To change fonts: swap the family names here AND in css/tokens.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <!-- Design system: tokens → base → components → sections -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="container nav__inner">
+
+      <a href="/" class="nav__logo" aria-label="Edgerunner home">
+        <!-- Logo mark: ascending bars -->
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1"  y="10" width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"  y="6"  width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11" y="1.5" width="3.5" height="14" rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Intelligence</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+
+      <a href="#" class="btn btn--primary btn--sm">Request Access</a>
+    </div>
+  </nav>
+
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         HERO
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="section hero" aria-labelledby="hero-heading">
+      <div class="container hero__inner">
+
+        <!-- Left: Headline -->
+        <div>
+          <p class="t-label c-muted hero__eyebrow">Brand Identity &nbsp;/&nbsp; Visual System v2.0</p>
+          <h1 class="t-display hero__headline" id="hero-heading">
+            Stay ahead<br><em>of the page.</em>
+          </h1>
+          <p class="hero__desc">
+            Edgerunner gives publishers the predictive intelligence to commission the right books,
+            at the right moment, with confidence.
+          </p>
+        </div>
+
+        <!-- Right: Stats -->
+        <aside class="hero__stats" aria-label="Key metrics">
+
+          <div class="stat">
+            <div class="stat__meta">
+              <span class="stat__key">Prediction Accuracy</span>
+              <span class="stat__aux">trailing 12 months</span>
+            </div>
+            <span class="stat__value">94.7%</span>
+          </div>
+
+          <div class="stat">
+            <div class="stat__meta">
+              <span class="stat__key">Titles Tracked</span>
+              <span class="stat__aux">updated weekly</span>
+            </div>
+            <span class="stat__value">12,400+</span>
+          </div>
+
+          <div class="stat">
+            <div class="stat__meta">
+              <span class="stat__key">Signals Processed Daily</span>
+              <span class="stat__aux">across 40+ data sources</span>
+            </div>
+            <span class="stat__value">3.2M</span>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 01 — BRAND OVERVIEW
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--tight" aria-labelledby="brand-heading">
+      <div class="container">
+
+        <header class="section-tag">
+          <span class="section-tag__num">§&thinsp;01</span>
+          <span class="section-tag__name">Brand Overview</span>
+        </header>
+
+        <div class="card brand-card">
+
+          <!-- Left: positioning -->
+          <div class="brand-card__main">
+            <h2 class="brand-card__heading" id="brand-heading">
+              A forecasting intelligence platform
+              <em>built for publishing professionals.</em>
+            </h2>
+            <p class="brand-card__desc">
+              Edgerunner synthesises reader behaviour, cultural momentum, and market signals
+              into clear editorial guidance. Not a replacement for taste — a sharpener of it.
+            </p>
+            <div class="brand-tags" role="list" aria-label="Brand attributes">
+              <span class="badge" role="listitem">Analytical</span>
+              <span class="badge" role="listitem">Precise</span>
+              <span class="badge" role="listitem">Welcoming</span>
+              <span class="badge" role="listitem">Editorial</span>
+              <span class="badge" role="listitem">Honest</span>
+              <span class="badge" role="listitem">Refined</span>
+            </div>
+          </div>
+
+          <!-- Right: positioning details -->
+          <aside class="brand-card__positioning">
+            <span class="positioning-label-pill">Positioning</span>
+
+            <div class="positioning-item">
+              <span class="positioning-item__label">Audience</span>
+              <p class="positioning-item__value c-accent">
+                Commissioning editors, rights managers, literary agents
+              </p>
+            </div>
+
+            <div class="positioning-item">
+              <span class="positioning-item__label">Category</span>
+              <p class="positioning-item__value">
+                Predictive analytics for the publishing industry
+              </p>
+            </div>
+
+            <div class="positioning-item">
+              <span class="positioning-item__label">Differentiation</span>
+              <p class="positioning-item__value">
+                Combines cultural signals with market data — not just sales
+              </p>
+            </div>
+
+            <div class="positioning-item">
+              <span class="positioning-item__label">Tone</span>
+              <p class="positioning-item__value">
+                Sharp intelligence. Quiet confidence. Editorial warmth.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 02 — COLOUR PALETTE
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--tight" aria-labelledby="palette-heading">
+      <div class="container">
+
+        <header class="section-tag">
+          <span class="section-tag__num">§&thinsp;02</span>
+          <span class="section-tag__name" id="palette-heading">Colour Palette</span>
+        </header>
+
+        <div class="swatch-grid" role="list" aria-label="Brand colour palette">
+
+          <!-- Row 1 — Primary colours -->
+          <div class="swatch-row swatch-row--4">
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#F8F3E2;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Parchment</span>
+                <span class="swatch-item__hex">#F8F3E2</span>
+                <span class="swatch-item__role">Page Ground</span>
+              </div>
+            </div>
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#F2F2EE;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Ivory</span>
+                <span class="swatch-item__hex">#F2F2EE</span>
+                <span class="swatch-item__role">Card Surface</span>
+              </div>
+            </div>
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#232518;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Ink</span>
+                <span class="swatch-item__hex">#232518</span>
+                <span class="swatch-item__role">Foreground</span>
+              </div>
+            </div>
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#1C2D27;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Forest</span>
+                <span class="swatch-item__hex">#1C2D27</span>
+                <span class="swatch-item__role">Primary / Library Green</span>
+              </div>
+            </div>
+
+          </div><!-- /row 1 -->
+
+          <!-- Row 2 — Accent colours -->
+          <div class="swatch-row swatch-row--4">
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#3B6B5A;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Fern</span>
+                <span class="swatch-item__hex">#3B6B5A</span>
+                <span class="swatch-item__role">Midtone Green</span>
+              </div>
+            </div>
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#8B7014;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Ochre</span>
+                <span class="swatch-item__hex">#8B7014</span>
+                <span class="swatch-item__role">Accent / Editorial Gold</span>
+              </div>
+            </div>
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#8A7572;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Dust</span>
+                <span class="swatch-item__hex">#8A7572</span>
+                <span class="swatch-item__role">Muted / Captions</span>
+              </div>
+            </div>
+
+            <div class="swatch-item" role="listitem">
+              <div class="swatch-item__color" style="background:#ECEAE0;" aria-hidden="true"></div>
+              <div class="swatch-item__info">
+                <span class="swatch-item__name">Cream</span>
+                <span class="swatch-item__hex">#ECEAE0</span>
+                <span class="swatch-item__role">Subdued Surface</span>
+              </div>
+            </div>
+
+          </div><!-- /row 2 -->
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 04 — TYPOGRAPHY
+         To change typefaces: update css/tokens.css → --font-serif / --font-sans / --font-mono
+         and update the Google Fonts <link> in <head>.
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--tight" aria-labelledby="type-heading">
+      <div class="container">
+
+        <header class="section-tag">
+          <span class="section-tag__num">§&thinsp;04</span>
+          <span class="section-tag__name" id="type-heading">Typography</span>
+        </header>
+
+        <div class="card">
+
+          <!-- Display -->
+          <div class="type-specimen">
+            <div class="type-specimen__meta">
+              <span class="type-specimen__role">Display</span>
+              <span class="type-specimen__family">Crimson Pro</span>
+            </div>
+            <p class="specimen-display">Edgerunner</p>
+            <span class="type-specimen__spec">700 — 72px — leading-none</span>
+          </div>
+
+          <!-- Display Italic -->
+          <div class="type-specimen">
+            <div class="type-specimen__meta">
+              <span class="type-specimen__role">Display Italic</span>
+              <span class="type-specimen__family">Crimson Pro</span>
+            </div>
+            <p class="specimen-display-2">The literature ahead.</p>
+            <span class="type-specimen__spec">400i — 36px</span>
+          </div>
+
+          <!-- Heading -->
+          <div class="type-specimen">
+            <div class="type-specimen__meta">
+              <span class="type-specimen__role">Heading</span>
+              <span class="type-specimen__family">Crimson Pro</span>
+            </div>
+            <p class="specimen-heading">Forecast Intelligence</p>
+            <span class="type-specimen__spec">600 — 32px</span>
+          </div>
+
+          <!-- Body -->
+          <div class="type-specimen">
+            <div class="type-specimen__meta">
+              <span class="type-specimen__role">Body</span>
+              <span class="type-specimen__family">DM Sans</span>
+            </div>
+            <p class="specimen-body">Data-driven insights for literary professionals who need to know what readers will want next.</p>
+            <span class="type-specimen__spec">400 — 16px — leading-7</span>
+          </div>
+
+          <!-- Label -->
+          <div class="type-specimen">
+            <div class="type-specimen__meta">
+              <span class="type-specimen__role">Label</span>
+              <span class="type-specimen__family">DM Mono</span>
+            </div>
+            <p class="specimen-label">Trend Velocity — Q2 2026 — +127% YOY</p>
+            <span class="type-specimen__spec">400 — 11px — tracking-wide</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         DASHBOARD PREVIEW — Product UI mockup
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--tight" aria-label="Product dashboard preview">
+      <div class="container">
+
+        <div class="dashboard-mockup" role="img" aria-label="Edgerunner dashboard showing trending titles">
+
+          <!-- App navigation -->
+          <header class="dash-nav">
+            <div class="dash-logo" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1"  y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+                <rect x="6"  y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+                <rect x="11" y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+              </svg>
+              Edgerunner
+            </div>
+
+            <nav class="dash-tabs" aria-label="Dashboard sections">
+              <a href="#" class="dash-tab dash-tab--active" aria-current="page">Dashboard</a>
+              <a href="#" class="dash-tab">Trends</a>
+              <a href="#" class="dash-tab">Library</a>
+              <a href="#" class="dash-tab">Reports</a>
+            </nav>
+
+            <div style="margin-left:auto;">
+              <a href="#" class="btn btn--primary btn--sm">New Report</a>
+            </div>
+          </header>
+
+          <!-- Dashboard body -->
+          <div class="dash-body">
+
+            <div class="dash-header">
+              <div>
+                <h2 class="dash-title">Trending This Week</h2>
+                <p class="dash-subtitle">W24 &nbsp;·&nbsp; 10 Jun – 16 Jun 2026 &nbsp;·&nbsp; 4 signals above threshold</p>
+              </div>
+              <a href="#" class="dash-export">Export CSV ↗</a>
+            </div>
+
+            <table class="data-table" aria-label="Trending titles this week">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Genre</th>
+                  <th scope="col" style="text-align:center;">Weeks Out</th>
+                  <th scope="col" style="text-align:center;">Velocity</th>
+                  <th scope="col" style="text-align:right;">Signal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-title">The Cartographers</td>
+                  <td class="col-genre">Literary Fiction</td>
+                  <td class="col-weeks">3w</td>
+                  <td class="col-velocity">+84%</td>
+                  <td class="col-signal"><span class="signal signal--high">High</span></td>
+                </tr>
+                <tr>
+                  <td class="col-title">After the Burn</td>
+                  <td class="col-genre">Climate Narrative</td>
+                  <td class="col-weeks">5w</td>
+                  <td class="col-velocity">+61%</td>
+                  <td class="col-signal"><span class="signal signal--rising">Rising</span></td>
+                </tr>
+                <tr>
+                  <td class="col-title">The Memory Keepers</td>
+                  <td class="col-genre">Narrative Non-Fiction</td>
+                  <td class="col-weeks">2w</td>
+                  <td class="col-velocity col-velocity--peak">+127%</td>
+                  <td class="col-signal"><span class="signal signal--peak">Peak</span></td>
+                </tr>
+                <tr>
+                  <td class="col-title">Longitude</td>
+                  <td class="col-genre">Short Novel</td>
+                  <td class="col-weeks">7w</td>
+                  <td class="col-velocity">+45%</td>
+                  <td class="col-signal"><span class="signal signal--early">Early</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         § 07 — DESIGN PRINCIPLES
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--tight" aria-labelledby="principles-heading">
+      <div class="container">
+
+        <header class="section-tag">
+          <span class="section-tag__num">§&thinsp;07</span>
+          <span class="section-tag__name" id="principles-heading">Design Principles</span>
+        </header>
+
+        <div class="principles-grid">
+
+          <article class="principle">
+            <p class="principle__numeral" aria-hidden="true">I</p>
+            <h3 class="principle__title">Archival Structure</h3>
+            <p class="principle__body">
+              Numbered sections, hairline rules, and generous whitespace borrow from museum
+              catalogues and reference publishing. The grid does the heavy lifting.
+            </p>
+          </article>
+
+          <article class="principle">
+            <p class="principle__numeral" aria-hidden="true">II</p>
+            <h3 class="principle__title">Serif Warmth</h3>
+            <p class="principle__body">
+              Crimson Pro carries the voice of a trusted editor — authoritative but never cold.
+              It softens what would otherwise be a data-heavy interface.
+            </p>
+          </article>
+
+          <article class="principle">
+            <p class="principle__numeral" aria-hidden="true">III</p>
+            <h3 class="principle__title">Analytical Precision</h3>
+            <p class="principle__body">
+              DM Mono for all labels and data values. Monospaced type signals exactness —
+              publishers understand that every character must be intentional.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <a href="/" class="nav__logo" aria-label="Edgerunner home">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1"  y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"  y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11" y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <p class="t-label c-muted" style="font-size:0.625rem;">
+        &copy; 2026 Edgerunner &nbsp;·&nbsp; Predictive intelligence for publishing.
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
