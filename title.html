@@ -1,0 +1,704 @@
+<!--
+    Copyright (c) 2026 Kristian Juel Bengtson. All rights reserved.
+    This codebase is the private, proprietary work of Kristian Juel Bengtson and is not
+    licensed for use, distribution, modification, or disclosure by any third
+    party. Unauthorized copying, redistribution, publication, or any other use
+    of this source code, in whole or in part, is strictly prohibited.
+    For permission requests (if any), contact: juel.work@gmail.com
+    NOTE: Removal or alteration of this notice is prohibited.
+-->
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>111 steder på Sydsjælland og Møn som du skal se — Edgerunner</title>
+  <meta name="description" content="Salg, prognose og markedstilstedeværelse for én titel — Edgerunners dybeste indsigt i en enkelt bogs udvikling.">
+
+  <!-- Google Fonts: Crimson Pro · DM Sans · DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <!-- Design system (shared across the site) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/browse.css">
+
+  <!-- Titel / bogdetaljer page styles -->
+  <link rel="stylesheet" href="css/title.css">
+</head>
+<body class="app-body">
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Hovednavigation">
+    <div class="container nav__inner">
+
+      <a href="index.html" class="nav__logo" aria-label="Edgerunner forside">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1"  y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"  y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11" y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="index.html#funktioner">Funktioner</a></li>
+        <li><a href="index.html#adgang">Priser</a></li>
+        <li><a href="index.html">Om os</a></li>
+      </ul>
+
+      <a href="index.html#adgang" class="btn btn--primary btn--sm">Få adgang</a>
+    </div>
+  </nav>
+
+
+  <main class="container">
+    <section class="browse-section" aria-labelledby="hero-h1">
+      <div class="container lp-hero__inner">
+
+        <div>
+          <p class="t-label c-muted lp-hero__eyebrow">Oversigt og prognose</p>
+
+          <h1 class="lp-hero__headline" id="hero-h1">
+            Salgsprognose<br><em>indsigt til handling</em>
+          </h1>
+          <!--
+          <p class="lp-hero__sub">
+            Edgerunner gennemsøger over 40 internationale kilder dagligt og samler bestsellerlister,
+            anmeldelser og salgstal ét sted — så I kan finde den næste oversættelse, før den bliver
+            et oplagt valg for alle andre.
+          </p>
+          -->
+        </div>
+
+        <!-- Featured pick — pulled straight from the results below -->
+         <!--
+        <aside aria-label="Ugens fund">
+          <div class="signal-card">
+
+            <div class="signal-card__header">
+              <span class="signal-card__label">Valgt Titel</span>
+            </div>
+
+            <div class="signal-card__body">
+              <p class="signal-card__title">111 steder på Sydsjælland og Møn som du skal se</p>
+
+              <div class="signal-card__metrics">
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">ISBN</span>
+                  <span class="signal-card__metric-val">9788772169316</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Forfatter</span>
+                  <span class="signal-card__metric-val">Troels Gollander</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Udgivelse</span>
+                  <span class="signal-card__metric-val">29. april 2025</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Format</span>
+                  <span class="signal-card__metric-val">Paperback</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Sprog</span>
+                  <span class="signal-card__metric-val">Dansk</span>
+                </div>
+                <div class="signal-card__metric">
+                  <span class="signal-card__metric-key">Pris / I Klassen</span>
+                  <span class="signal-card__metric-val">219,95 kr (Lav)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="signal-card__sources">
+              <span class="badge">Rejser og ferie </span>
+              <span class="badge">Rejsehåndbøger</span>
+              <span class="badge">Rejsehåndbøger: oplevelsesferier</span>
+            </div>
+
+            <div class="signal-card__footer">
+              <span class="signal-card__footer-text">Fundet for 2 timer siden</span>
+              <a href="#bog-ghostwriter" class="signal-card__footer-link">Se i resultatlisten →</a>
+            </div>
+
+          </div>
+        </aside>
+        -->
+      </div>
+    </section>
+
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TITLE HEADER
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="title-section">
+
+        <header class="lp-section-tag">
+            <span class="lp-section-tag__num">§&thinsp;01</span>
+            <span class="lp-section-tag__name" id="filter-heading">Titel information</span>
+        </header>
+      <div class="title-header">
+
+        <!-- Stylised cover — typographic, not artwork -->
+        <div class="title-cover" aria-hidden="true">
+          <span class="title-cover__author">Troels Gollander</span>
+          <span class="title-cover__title">111 steder på Sydsjælland og Møn som du skal se</span>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="title-cover__publisher">Frydenlund</span>
+            <span class="title-cover__mark">F</span>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="title-name">111 steder på Sydsjælland og Møn som du skal se</h1>
+          <p class="title-isbn">ISBN 9788772169316</p>
+
+          <p class="title-byline">Af <em>Troels Gollander</em> &nbsp;·&nbsp; Udgivet hos Frydenlund &nbsp;·&nbsp; 29. april 2025</p>
+
+          <p class="title-facts">
+            Format: <strong>Paperback</strong> &nbsp;·&nbsp;
+            Sprog: <strong>Dansk</strong> &nbsp;·&nbsp;
+            Pris: <strong>219,95 kr.</strong> &nbsp;·&nbsp;
+            Pris niveau: <strong>Lav</strong>
+          </p>
+
+          <div class="title-tags" role="list">
+            <span class="badge" role="listitem">Rejser og ferie</span>
+            <span class="badge" role="listitem">Rejsehåndbøger</span>
+            <span class="badge" role="listitem">Rejsehåndbøger: oplevelsesferier</span>
+          </div>
+
+          <details class="disclosure">
+            <summary>Beskrivelse</summary>
+            <div class="disclosure__body">
+              <p>Sydsjælland og Møn rummer 111 oplevelser fordelt på kyststrækninger, historiske mindesmærker og lokale kulturperler omkring Næstved, Vordingborg, Præstø og Stege.</p>
+              <p>Bogen samler praktiske forslag til vandreruter, kunstoplevelser, bryghuse og overnatningssteder, og henvender sig til både lokale og besøgende, der udforsker landskabet til fods, på cykel eller i bil.</p>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+
+    <div class="lp-strip" aria-label="Bogopdagerens nøgletal">
+      <div class="container lp-strip__inner">
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">740</span>
+          <span class="lp-kpi__label">Solgt</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">290</span>
+          <span class="lp-kpi__label">Forsalg</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">388</span>
+          <span class="lp-kpi__label">Solgt efter 30 dage</span>
+        </div>
+
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">27</span>
+          <span class="lp-kpi__label">Solgt de sidste 30 dage</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">5,7%</span>
+          <span class="lp-kpi__label">Momentum</span>
+        </div>
+        
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">1234</span>
+          <span class="lp-kpi__label">Lager status</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">58</span>
+          <span class="lp-kpi__label">Lagerforbrugshastighed</span>
+        </div>
+
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">1.2%</span>
+          <span class="lp-kpi__label">Returneringsrate</span>
+        </div>
+      
+        <div class="lp-strip__divider" aria-hidden="true"></div>
+
+        <div class="lp-kpi">
+          <span class="lp-kpi__value">4+</span>
+          <span class="lp-kpi__label">År til ophørt lager</span>
+        </div>
+
+      </div>
+    </div>
+
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         FORECAST + CLASSIFICATION ROW
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="title-section title-section--tight">
+        <header class="lp-section-tag">
+            <span class="lp-section-tag__num">§&thinsp;02</span>
+            <span class="lp-section-tag__name" id="filter-heading">Prognose</span>
+        </header>
+      <div class="forecast-row">
+
+        <!-- Forecast -->
+        <div class="card chart-card">
+          <h2 class="chart-card__title">Prognose</h2>
+
+          <div class="chart-canvas-wrap" style="height:300px;">
+            <svg class="chart-svg" viewBox="0 0 640 340" role="img" aria-label="Prognose for akkumuleret salg, med faktiske tal og forventet udvikling i fire fremtidige perioder">
+
+              <!-- Y gridlines -->
+              <line class="chart-grid-line" x1="70" y1="300" x2="610" y2="300"/>
+              <line class="chart-grid-line" x1="70" y1="207" x2="610" y2="207"/>
+              <line class="chart-grid-line" x1="70" y1="114" x2="610" y2="114"/>
+              <line class="chart-grid-line" x1="70" y1="21"  x2="610" y2="21"/>
+
+              <text class="chart-axis-label" x="64" y="303" text-anchor="end">0</text>
+              <text class="chart-axis-label" x="64" y="210" text-anchor="end">500</text>
+              <text class="chart-axis-label" x="64" y="117" text-anchor="end">1000</text>
+              <text class="chart-axis-label" x="64" y="24"  text-anchor="end">1500</text>
+
+              <!-- X labels -->
+              <text class="chart-axis-label" x="100" y="318" text-anchor="middle">Maj 2025</text>
+              <text class="chart-axis-label" x="171" y="318" text-anchor="middle">Jul 2025</text>
+              <text class="chart-axis-label" x="242" y="318" text-anchor="middle">Sep 2025</text>
+              <text class="chart-axis-label" x="314" y="318" text-anchor="middle">Nov 2025</text>
+              <text class="chart-axis-label" x="386" y="318" text-anchor="middle">Jan 2026</text>
+              <text class="chart-axis-label" x="457" y="318" text-anchor="middle">Mar 2026</text>
+              <text class="chart-axis-label" x="529" y="318" text-anchor="middle">Maj 2026</text>
+              <text class="chart-axis-label" x="600" y="318" text-anchor="middle">Jul 2026</text>
+
+              <!-- Release marker -->
+              <line class="chart-release-line" x1="85" y1="20" x2="85" y2="300"/>
+              <text class="chart-axis-label" x="85" y="318" text-anchor="middle">Udgivelse</text>
+
+              <!-- Actual sales -->
+              <polyline class="chart-line chart-line--fern" points="100,300 120,274 140,246 171,210 200,184 220,162"/>
+
+              <!-- Prediction bucket 1: 7–30 dage -->
+              <circle class="chart-marker chart-marker--fern"  cx="242" cy="154" r="4"/>
+              <circle class="chart-marker chart-marker--ochre" cx="242" cy="141" r="4"/>
+              <circle class="chart-marker chart-marker--gold"  cx="242" cy="123" r="4"/>
+              <text class="chart-annotation" x="252" y="126">7-30 dages prognose</text>
+
+              <!-- Prediction bucket 2: 30–90 dage -->
+              <circle class="chart-marker chart-marker--fern"  cx="314" cy="132" r="4"/>
+              <circle class="chart-marker chart-marker--ochre" cx="314" cy="104" r="4"/>
+              <circle class="chart-marker chart-marker--gold"  cx="314" cy="67"  r="4"/>
+              <text class="chart-annotation" x="324" y="70">30-90 dages prognose</text>
+
+              <!-- Prediction bucket 3: 90–180 dage -->
+              <circle class="chart-marker chart-marker--fern"  cx="386" cy="113" r="4"/>
+              <circle class="chart-marker chart-marker--ochre" cx="386" cy="76"  r="4"/>
+              <circle class="chart-marker chart-marker--gold"  cx="386" cy="29"  r="4"/>
+              <text class="chart-annotation" x="396" y="32">90-180 dages prognose</text>
+
+              <!-- Prediction bucket 4: 180–360 dage -->
+              <circle class="chart-marker chart-marker--fern"  cx="529" cy="95" r="4"/>
+              <circle class="chart-marker chart-marker--ochre" cx="529" cy="50" r="4"/>
+              <circle class="chart-marker chart-marker--gold"  cx="529" cy="16" r="4"/>
+              <text class="chart-annotation" x="539" y="19">180-360 dages prognose</text>
+
+            </svg>
+          </div>
+
+          <div class="chart-legend" aria-hidden="true">
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--clr-fern);"></span>Lavt estimat</span>
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--clr-ochre);"></span>Forventet</span>
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--gc-6);"></span>Højt estimat</span>
+          </div>
+        </div>
+
+        <!-- Classification -->
+        <div class="card chart-card">
+          <h2 class="chart-card__title">Klassifikation</h2>
+
+          <div class="class-panel">
+            <div class="class-donut-wrap">
+              <div class="class-donut" role="img" aria-label="56% Kortvarig, 22% sæsonbetonet, 12% begivenhedsdrevet, 10% stabil"></div>
+              <div class="class-donut-hole">56%</div>
+            </div>
+
+            <div class="class-legend">
+              <div class="class-legend__row">
+                <span class="class-legend__left"><span class="class-legend__dot" style="background:var(--clr-forest);"></span>Kortvarig</span>
+                <span class="class-legend__pct">56%</span>
+              </div>
+              <div class="class-legend__row">
+                <span class="class-legend__left"><span class="class-legend__dot" style="background:var(--clr-fern);"></span>Sæsonbetonet</span>
+                <span class="class-legend__pct">22%</span>
+              </div>
+              <div class="class-legend__row">
+                <span class="class-legend__left"><span class="class-legend__dot" style="background:var(--clr-ochre);"></span>Begivenhedsdrevet</span>
+                <span class="class-legend__pct">12%</span>
+              </div>
+              <div class="class-legend__row">
+                <span class="class-legend__left"><span class="class-legend__dot" style="background:var(--clr-dust);"></span>Stabil</span>
+                <span class="class-legend__pct">10%</span>
+              </div>
+            </div>
+
+            <p class="class-caption">Sandsynlighedsfordeling for titlens salgsmønster: kortvarig, sæsonbetonet, begivenhedsdrevet eller stabilt over tid.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         CHART ROW — Sales Moving Averages / Earnings & Breakeven
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="title-section title-section--tight">
+      <div class="chart-grid">
+
+        <!-- Sales Moving Averages -->
+        <div class="card chart-card">
+          <h2 class="chart-card__title">Glidende gennemsnit for salg</h2>
+
+          <div class="chart-canvas-wrap">
+            <svg class="chart-svg" viewBox="0 0 640 300" role="img" aria-label="Glidende gennemsnit for salg, maj til december 2025">
+
+              <!-- Y gridlines -->
+              <line class="chart-grid-line" x1="50" y1="260" x2="620" y2="260"/>
+              <line class="chart-grid-line" x1="50" y1="205" x2="620" y2="205"/>
+              <line class="chart-grid-line" x1="50" y1="150" x2="620" y2="150"/>
+              <line class="chart-grid-line" x1="50" y1="95"  x2="620" y2="95"/>
+              <line class="chart-grid-line" x1="50" y1="40"  x2="620" y2="40"/>
+
+              <text class="chart-axis-label" x="44" y="263" text-anchor="end">0</text>
+              <text class="chart-axis-label" x="44" y="208" text-anchor="end">5</text>
+              <text class="chart-axis-label" x="44" y="153" text-anchor="end">10</text>
+              <text class="chart-axis-label" x="44" y="98"  text-anchor="end">15</text>
+              <text class="chart-axis-label" x="44" y="43"  text-anchor="end">20</text>
+
+              <!-- X labels -->
+              <text class="chart-axis-label" x="90"  y="278" text-anchor="middle">Maj 2025</text>
+              <text class="chart-axis-label" x="160" y="278" text-anchor="middle">Jun 2025</text>
+              <text class="chart-axis-label" x="230" y="278" text-anchor="middle">Jul 2025</text>
+              <text class="chart-axis-label" x="300" y="278" text-anchor="middle">Aug 2025</text>
+              <text class="chart-axis-label" x="370" y="278" text-anchor="middle">Sep 2025</text>
+              <text class="chart-axis-label" x="440" y="278" text-anchor="middle">Okt 2025</text>
+              <text class="chart-axis-label" x="510" y="278" text-anchor="middle">Nov 2025</text>
+              <text class="chart-axis-label" x="580" y="278" text-anchor="middle">Dec 2025</text>
+
+              <!-- Series -->
+              <polyline class="chart-line chart-line--ochre" points="90,150 100,58 115,145 130,75 160,140 175,68 190,150 205,95 230,150 245,112 260,170 275,150 300,180 312,172"/>
+              <polyline class="chart-line chart-line--fern"  points="90,165 115,140 160,158 190,168 230,172 260,190 300,198 312,200"/>
+              <polyline class="chart-line chart-line--forest chart-line--dashed" points="320,210 360,222 400,228 440,232 480,236 520,239 560,241 580,242"/>
+
+            </svg>
+          </div>
+
+          <div class="chart-legend" aria-hidden="true">
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--clr-ochre);"></span>7 dages snit</span>
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--clr-fern);"></span>30 dages snit</span>
+            <span class="chart-legend__item"><span class="chart-legend__dot chart-legend__dot--dash" style="background:var(--clr-forest);"></span>90 dages snit</span>
+          </div>
+        </div>
+
+        <!-- Earnings & Breakeven -->
+        <div class="card chart-card">
+          <h2 class="chart-card__title">Indtjening &amp; breakeven</h2>
+
+          <div class="chart-canvas-wrap">
+            <svg class="chart-svg" viewBox="0 0 640 300" role="img" aria-label="Omsætning og omkostninger som funktion af solgte enheder, med breakeven markeret">
+
+              <!-- Y gridlines -->
+              <line class="chart-grid-line" x1="60" y1="223" x2="610" y2="223"/>
+              <line class="chart-grid-line" x1="60" y1="186" x2="610" y2="186"/>
+              <line class="chart-grid-line" x1="60" y1="149" x2="610" y2="149"/>
+              <line class="chart-grid-line" x1="60" y1="112" x2="610" y2="112"/>
+              <line class="chart-grid-line" x1="60" y1="75"  x2="610" y2="75"/>
+              <line class="chart-grid-line" x1="60" y1="38"  x2="610" y2="38"/>
+
+              <text class="chart-axis-label" x="54" y="226" text-anchor="end">10k</text>
+              <text class="chart-axis-label" x="54" y="189" text-anchor="end">20k</text>
+              <text class="chart-axis-label" x="54" y="152" text-anchor="end">30k</text>
+              <text class="chart-axis-label" x="54" y="115" text-anchor="end">40k</text>
+              <text class="chart-axis-label" x="54" y="78"  text-anchor="end">50k</text>
+              <text class="chart-axis-label" x="54" y="41"  text-anchor="end">60k</text>
+
+              <text class="chart-axis-label" x="60"  y="278" text-anchor="middle">0</text>
+              <text class="chart-axis-label" x="217" y="278" text-anchor="middle">200</text>
+              <text class="chart-axis-label" x="374" y="278" text-anchor="middle">400</text>
+              <text class="chart-axis-label" x="531" y="278" text-anchor="middle">600</text>
+              <text class="chart-axis-label" x="305" y="293" text-anchor="middle">Akkumulerede solgte enheder</text>
+
+              <!-- Fixed cost (dashed flat) -->
+              <polyline class="chart-line chart-line--dust chart-line--dashed" points="60,186 610,186"/>
+
+              <!-- Total cost -->
+              <polyline class="chart-line chart-line--ochre" points="60,186 198,180 335,173 473,167 610,160"/>
+
+              <!-- Revenue -->
+              <polyline class="chart-line chart-line--fern" points="60,260 198,212 335,164 473,116 610,69"/>
+
+              <!-- Breakeven marker -->
+              <line class="chart-breakeven-line" x1="305" y1="20" x2="305" y2="260"/>
+              <text class="chart-annotation" x="312" y="32">Breakeven: 312,1 stk.</text>
+
+            </svg>
+          </div>
+
+          <p class="chart-card__note">Breakeven nås ved <strong>312,1 solgte enheder</strong></p>
+
+          <div class="chart-legend" aria-hidden="true">
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--clr-fern);"></span>Omsætning</span>
+            <span class="chart-legend__item"><span class="chart-legend__dot" style="background:var(--clr-ochre);"></span>Samlede omkostninger</span>
+            <span class="chart-legend__item"><span class="chart-legend__dot chart-legend__dot--dash" style="background:var(--clr-dust);"></span>Faste omkostninger</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         RETAILER PRESENCE
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="title-section title-section--tight">
+        <header class="lp-section-tag">
+            <span class="lp-section-tag__num">§&thinsp;03</span>
+            <span class="lp-section-tag__name" id="filter-heading">Tilstedeværelse</span>
+        </header>
+      <div class="retailer-grid" aria-label="Tilstedeværelse hos forhandlere">
+
+        <div class="retailer-card">
+          <p class="retailer-name">Goodreads</p>
+          <p class="retailer-rating">
+            <span class="star-rating" aria-hidden="true">
+              <span class="star-rating__bg">★★★★★</span>
+              <span class="star-rating__fg" style="width:80%;">★★★★★</span>
+            </span>
+            &nbsp; 4,0/5
+          </p>
+          <p class="retailer-sub">Anmeldelser: 1.432 — Gennemsnit: 4,0</p>
+        </div>
+
+
+        <div class="retailer-card">
+          <p class="retailer-name">Romance.io</p>
+          <p class="retailer-rating">❤️❤️❤️❤️🤍 &nbsp; 🔥 - - - -</p>
+          <p class="retailer-sub">Bedømmelse: 4,45/5 · Steam-bedømmelse: 1/5</p>
+        </div>
+
+        <div class="retailer-card">
+          <p class="retailer-name">Amazon</p>
+          <p class="retailer-empty">Ingen tilstedeværelse fundet</p>
+        </div>
+
+        <div class="retailer-card">
+          <p class="retailer-name">Saxo</p>
+          <p class="retailer-rating">
+            <span class="star-rating" aria-hidden="true">
+              <span class="star-rating__bg">★★★★★</span>
+              <span class="star-rating__fg" style="width:88%;">★★★★★</span>
+            </span>
+            &nbsp; 4,4/5
+          </p>
+          <p class="retailer-sub">Kundebedømmelse: 4,4/5 (256 bedømmelser)</p>
+        </div>
+
+        <div class="retailer-card">
+          <p class="retailer-name">Gyldendal</p>
+          <p class="retailer-empty">Ingen tilstedeværelse fundet</p>
+        </div>
+
+        <div class="retailer-card">
+          <p class="retailer-name">Gucca</p>
+          <p class="retailer-empty">Ingen tilstedeværelse fundet</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         METADATA + AUTHOR ROW
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="title-section title-section--tight">
+        <header class="lp-section-tag">
+            <span class="lp-section-tag__num">§&thinsp;04</span>
+            <span class="lp-section-tag__name" id="filter-heading">metadata og forfatter</span>
+        </header>
+      <div class="detail-row">
+
+        <!-- Book metadata -->
+        <div class="card detail-card">
+          <h2 class="detail-card__title">111 steder på Sydsjælland og Møn som du skal se</h2>
+          <p class="detail-card__author">Troels Gollander</p>
+
+          <div class="detail-facts">
+            <div>
+              <p class="detail-fact__label">Forlag</p>
+              <p class="detail-fact__value">Frydenlund</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">Sprog</p>
+              <p class="detail-fact__value">Dansk</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">Udgivet</p>
+              <p class="detail-fact__value">29. april 2025</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">Format</p>
+              <p class="detail-fact__value">Paperback</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">ISBN</p>
+              <p class="detail-fact__value">9788772169316</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">Sider</p>
+              <p class="detail-fact__value">240</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">Pris</p>
+              <p class="detail-fact__value">219,95 kr.</p>
+            </div>
+            <div>
+              <p class="detail-fact__label">Niveau</p>
+              <p class="detail-fact__value">Lav</p>
+            </div>
+          </div>
+
+          <div class="detail-genres">
+            <p class="detail-fact__label">Genrer</p>
+            <p class="genre-chain">
+              <span>Rejser og ferie</span>
+              <span class="genre-chain__sep">›</span>
+              <span>Rejsehåndbøger</span>
+              <span class="genre-chain__sep">›</span>
+              <span>Rejsehåndbøger: oplevelsesferier</span>
+              <span class="genre-chain__sep">›</span>
+              <span class="genre-chain__current">111 steder på Sydsjælland og Møn som du skal se</span>
+            </p>
+          </div>
+
+          <details class="disclosure" open>
+            <summary>Beskrivelse</summary>
+            <div class="disclosure__body">
+              <p>Sydsjælland og Møn rummer 111 oplevelser fordelt på kyststrækninger, historiske mindesmærker og lokale kulturperler omkring Næstved, Vordingborg, Præstø og Stege.</p>
+              <p>Bogen samler praktiske forslag til vandreruter, kunstoplevelser, bryghuse og overnatningssteder, og henvender sig til både lokale og besøgende, der udforsker landskabet til fods, på cykel eller i bil.</p>
+              <p>Indholdet er organiseret, så det er let at planlægge en enkelt udflugt eller en længere rundtur i området.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Author panel -->
+        <div class="card detail-card">
+          <h2 class="t-h2" style="margin-bottom: var(--sp-4);">Forfatter</h2>
+          <p class="author-name">Troels Gollander</p>
+
+          <div class="author-tags" role="list">
+            <span class="badge" role="listitem">lokalhistorie</span>
+            <span class="badge" role="listitem">naturoplevelser</span>
+            <span class="badge" role="listitem">vandreruter</span>
+            <span class="badge" role="listitem">gastronomi</span>
+            <span class="badge" role="listitem">kystliv</span>
+            <span class="badge" role="listitem">arkitektur</span>
+          </div>
+
+          <div class="author-block">
+            <p class="author-block__label">Litterære priser</p>
+            <p class="detail-fact__value">Rejsejournalistprisen, 2021</p>
+          </div>
+
+          <div class="author-block">
+            <p class="author-block__label">Seneste bedømmelser</p>
+            <div class="author-rating-row">
+              <span><em>Kystens Skjulte Stier</em> (2023)</span>
+              <span class="author-rating-row__score">4,22/5</span>
+            </div>
+            <div class="author-rating-row">
+              <span><em>111 Steder i Nordsjælland</em> (2021)</span>
+              <span class="author-rating-row__score">4,30/5</span>
+            </div>
+            <div class="author-rating-row">
+              <span><em>Danmark til Fods</em> (2019)</span>
+              <span class="author-rating-row__score">4,08/5</span>
+            </div>
+          </div>
+
+          <details class="disclosure" open>
+            <summary>Biografi</summary>
+            <div class="disclosure__body">
+              <p>Troels Gollander har i en årrække skrevet om Danmarks kystregioner og lokalhistorie, med et særligt fokus på vandreruter og oversete seværdigheder.</p>
+              <p>Hans bøger kombinerer praktisk rejseguide med fortællinger om stedernes historie, og han har bidraget til flere regionale guidebogsserier.</p>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════════ -->
+  <footer class="lp-footer">
+    <div class="container lp-footer__inner">
+
+      <a href="index.html" class="nav__logo" aria-label="Edgerunner forside">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1"  y="10"  width="3.5" height="5.5" rx="0.5" fill="currentColor" opacity="0.35"/>
+          <rect x="6"  y="6"   width="3.5" height="9.5" rx="0.5" fill="currentColor" opacity="0.65"/>
+          <rect x="11" y="1.5" width="3.5" height="14"  rx="0.5" fill="currentColor"/>
+        </svg>
+        Edgerunner
+      </a>
+
+      <nav class="lp-footer__links" aria-label="Bundnavigation">
+        <a href="index.html#funktioner" class="lp-footer__link">Funktioner</a>
+        <a href="browse.html"           class="lp-footer__link">Bogopdager</a>
+        <a href="index.html#adgang"     class="lp-footer__link">Få adgang</a>
+      </nav>
+
+      <p class="t-label c-muted" style="font-size:0.625rem;">
+        &copy; 2026 Edgerunner
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
